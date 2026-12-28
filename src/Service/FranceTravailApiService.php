@@ -49,8 +49,13 @@ class FranceTravailApiService {
                 'body' => $body
             ]   
         );
-        $data = $response->toArray();
-        return $data['access_token'];
+        if ($response->getStatusCode() === 400) {
+            throw new \Exception('Erreur lors de la récupération du token', $response->getStatusCode());
+        } else {
+            $data = $response->toArray();
+            return $data['access_token'];
+        }
+        
     }
 
     public function refreshToken(): void
